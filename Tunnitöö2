@@ -1,0 +1,178 @@
+while True:
+    print("\nVali:")
+    valik = input("Ülesanded 1-12, 0 - Väljumiseks: ")
+    if valik == "0":
+        print("Headaega")
+        break
+    # Ülesanne 1
+    elif valik == "1":
+        print("Valisid 1. Sisestatakse 15 arvu. Määrata, mitu neist on täisarvud.")
+        taisarvud = 0
+        for i in range(15):
+            while True:
+                try:
+                    arv = float(input(f"Sisesta {i+1}. arv: "))
+                    if arv.is_integer():
+                        taisarvud += 1
+                    break
+                except ValueError:
+                    print("Palun sisesta korrektne arv!")
+        print(f"Täisarve on kokku: {taisarvud}")
+    # Ülesanne 2
+    elif valik == "2":
+        print("Valisid 2. Küsi kasutajalt arv A ja leia kõigi naturaalarvude summa vahemikus 1 kuni A.")
+        summa = 0
+        while True:
+            try:
+                A = int(input("Sisesta naturaalarv A: "))
+                if A < 1:
+                    print("Vale sisend! Palun sisesta naturaalarv (A >= 1).")
+                else:
+                    break
+            except ValueError:
+                print("Vale sisend! Palun sisesta täisarv.")
+        for i in range(1, A + 1):
+            summa += i
+        print(f"Naturaalarvude summa vahemikus 1 kuni {A} on: {summa}")
+    # Ülesanne 3
+    elif valik == "3":
+        print("Valisid 3. Sisestatakse 8 arvu, leia positiivsete arvude korrutis.")
+        korrutis = 1
+        positiivseid_leiti = False
+        for i in range(8):
+            arv = float(input(f"Sisesta {i + 1}. arv: "))
+            if arv > 0:
+                korrutis *= arv
+                positiivseid_leiti = True
+        if positiivseid_leiti:
+            print("Positiivsete arvude korrutis on:", korrutis)
+        else:
+            print("Positiivseid arve ei sisestatud.")
+    # Ülesanne 4
+    elif valik == "4":
+        print("Valisid 4. Väljasta arvude 10 kuni 20 ruudud.")
+        for arv in range(10, 21):
+            ruut = arv ** 2
+            print(f"Arvu {arv} ruut on {ruut}")
+    # Ülesanne 5
+    elif valik == "5":
+        print("Valisid 5. Sisestatakse N arvu, leia negatiivsete arvude summa.")
+        n = int(input("Mitu arvu soovid sisestada? "))
+        summa = 0
+        loendur = 0
+        while loendur < n:
+            arv = int(input("Sisesta arv: "))
+            if arv < 0:
+                summa = summa + arv
+            loendur = loendur + 1
+        print("Negatiivsete arvude summa on:", summa)
+    # Ülesanne 6
+    elif valik == "6":
+        print("Valisid 6.")
+        print("Klaviatuurilt sisestatakse N arvu. Koosta programm, mis määrab sisestatud arvude seast: negatiivsete arvude arvu, positiivsete arvude arvu, nullide arvu (N väärtus sisestatakse klaviatuurilt).")
+        n = int(input("Mitu arvu soovid sisestada (N)? "))
+        negatiivsed = 0
+        positiivsed = 0
+        nullid = 0
+        for i in range(n):
+            arv = float(input(f"Sisesta {i + 1}. arv: "))
+            if arv < 0:
+                negatiivsed += 1
+            elif arv > 0:
+                positiivsed += 1
+            else:
+                nullid += 1
+        print("\nTulemused:")
+        print(f"Negatiivseid arve: {negatiivsed}")
+        print(f"Positiivseid arve: {positiivsed}")
+        print(f"Nulle: {nullid}")
+    # Ülesanne 7
+    elif valik == "7":
+        print("Valisid 7. Väljasta ekraanile arvud, mis on K-ga jaguvad vahemikust [A, B]")
+        a = int(input("Sisesta vahemiku algus (A): "))
+        b = int(input("Sisesta vahemiku lõpp (B): "))
+        k = int(input("Sisesta jagaja (K): "))
+        print(f"Arvud vahemikus [{a}, {b}], mis jaguvad arvuga {k}:")
+        for arv in range(a, b + 1):
+            if arv % k == 0:
+              print(arv)
+#Ülessane 8
+
+print("Tollid\tSentimeetrid")
+print("-" * 20)
+
+for toll in range(1, 21):
+    cm = toll * 2.5
+    print(f"{toll}\t{cm}")
+#Ülessane 9
+
+S = float(input("Sisesta algsumma (S eurot): "))
+N = int(input("Sisesta aastate arv (N): "))
+
+summa = S
+for aasta in range(N):
+    summa = summa * 1.03
+
+print(f"{N} aasta pärast on arvel {round(summa, 2)} eurot.")
+#Ülessane 10
+
+for i in range(1, 11):
+    print(f"--- {i}. paar ---")
+    a = float(input("Sisesta esimene arv: "))
+    b = float(input("Sisesta teine arv: "))
+    
+    if a > b:
+        print(f"Suurem on {a}")
+    elif b > a:
+        print(f"Suurem on {b}")
+    else:
+        print("Arvud on võrdsed.")
+#Ülessane 11
+
+import random
+
+# Genereerime juhusliku arvu (nt vahemikus 1 kuni 99)
+juhuslik = random.randint(1, 99)
+print(f"Juhuslikult genereeritud arv on: {juhuslik}")
+
+korrutis = 1
+leidus = False
+
+for arv in range(11, 100, 2):  # Alustab 11-st, lõpetab 99-ga, samm 2 (ainult paaritud)
+    if arv % juhuslik == 0:
+        korrutis *= arv
+        leidus = True
+
+if leidus:
+    print(f"Sobivate arvude korrutis on: {korrutis}")
+else:
+    print("Selliseid kahekohalisi paarituid arve ei leidu.")
+#Ülessane 12
+
+N = int(input("Sisesta niidukite arv (N): "))
+m = float(input("Sisesta esimese niiduki töötunnid (m): "))
+
+koguaeg = 0
+praegune_aeg = m
+lisa_aeg = 10 / 60  # 10 minutit tundides
+
+for niiduk in range(N):
+    koguaeg += praegune_aeg
+    praegune_aeg += lisa_aeg
+
+print(f"Kogu brigaad töötas kokku {round(koguaeg, 2)} tundi.")
+
+#Ülessane 13
+arvude_kogus = 0
+summa = 0
+
+print("7-ga jaguvad arvud:")
+for arv in range(100, 1001):
+    if arv % 7 == 0:
+        print(arv, end=" ")  # Prindib arvud ühele reale tühikuga eraldatult
+        arvude_kogus += 1
+        summa += arv
+
+print("\n")  # Reavahetus
+print(f"Arve kokku: {arvude_kogus}")
+print(f"Arvude summa: {summa}")
